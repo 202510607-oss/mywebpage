@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장원준 | 2009 bright color</title>
+    <style>
+        /* 구글 폰트 적용 - 둥글고 귀여우면서도 힙한 느낌 */
+        @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Paytone+One&family=Noto+Sans+KR:wght@100;900&display=swap');
+
+        :root {
+            /* 밝고 터지는 컬러 팔레트 */
+            --bg-base: #ffffff; /* 순백색 배경 */
+            --point-pink: #ff007f; /* 핫핑크 */
+            --point-cyan: #00e5ff; /* 사이언 파랑 */
+            --point-yellow: #ffee00; /* 형광 노랑 */
+            --text-main: #111111; /* 메인 텍스트 */
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+            /* 움직이는 밝은 그라데이션 배경 */
+            background-image: 
+                radial-gradient(at 40% 20%, rgba(255, 0, 127, 0.2) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, rgba(0, 229, 255, 0.2) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, rgba(255, 238, 0, 0.2) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: gradient-move 10s ease infinite;
+        }
+
+        @keyframes gradient-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* 2009년생 배지 - 밝은 네온 효과 */
+        .year-badge {
+            font-family: 'Paytone One', sans-serif;
+            font-size: 1.8rem;
+            color: white;
+            background: linear-gradient(45deg, var(--point-pink), var(--point-cyan));
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px rgba(255, 0, 127, 0.4);
+            transform: rotate(-3deg); /* 약간 힙하게 기울임 */
+        }
+
+        /* 이름 - 밝고 입체적인 3D 텍스트 효과 */
+        h1 {
+            font-family: 'Paytone One', serif;
+            font-size: clamp(4rem, 15vw, 9rem);
+            margin: 0;
+            color: #fff;
+            text-shadow: 
+                3px 3px 0 var(--point-pink),
+                6px 6px 0 var(--point-cyan),
+                9px 9px 0 var(--point-yellow);
+            letter-spacing: -5px;
+            animation: text-float 3s ease-in-out infinite;
+        }
+
+        @keyframes text-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* 한글 이름 설명 - 둥글고 귀여운 폰트 */
+        .name-kr {
+            font-family: 'Gowun Dodum', sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: -10px;
+            margin-bottom: 40px;
+            background: linear-gradient(to right, var(--point-pink), var(--point-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 설명글 */
+        .desc {
+            font-size: 1.3rem;
+            color: #444;
+            max-width: 600px;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .desc strong {
+            color: var(--point-pink);
+            font-weight: 900;
+        }
+
+        /* 밝은 힙스터 태그 */
+        .info-box {
+            margin-top: 50px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tag {
+            background: var(--bg-base);
+            border: 2px solid #eee;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+            transition: 0.3s;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #eee;
+        }
+
+        .tag:hover {
+            border-color: var(--point-yellow);
+            background: var(--point-yellow);
+            color: #000;
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0 #333;
+        }
+
+        /* 하단 장식 - 반짝이는 텍스트 */
+        .footer-line {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Gowun Dodum', sans-serif;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #aaa;
+            animation: text-flash 1s linear infinite;
+        }
+
+        @keyframes text-flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="year-badge">BORN IN 2009</div>
+        <h1>JANG WON JUN</h1>
+        <div class="name-kr">장 원 준</div>
+        
+        <div class="desc">
+            세상을 밝히는 에너지를 가진 <strong>2009년생</strong>.<br>
+            가장 <strong>화려하고 밝은</strong> 꿈을 꾸며,<br>
+            오늘을 특별하게 만들어가는 장원준입니다.
+        </div>
+
+        <div class="info-box">
+            <div class="tag">#</div>
+            <div class="tag">#</div>
+            <div class="tag">#</div>
+            <div class="tag">#</div>
+        </div>
+    </div>
+
+    <div class="footer-line">
+        LET'S GLOW UP // SPARKING ALWAYS // (C) JANG WON JUN 2009
+    </div>
+
+</body>
+</html>
